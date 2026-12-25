@@ -10,19 +10,13 @@ var productsRow = document.getElementById("productsRow");
 
 var productList = [];
 
-if(localStorage.getItem('products'=!null)){
-  var productList = localStorage.getItem('products');
+if(localStorage.getItem('products')!== null){
+  var productList = JSON.parse(localStorage.getItem('products'));
+  displayAllProducts();
 }
-
-
-
-
-
-
-
-
-
-
+else{
+  var productList = [];
+}
 
 function addProduct() {
   var newProduct = {
@@ -70,4 +64,10 @@ function displayProduct(index) {
                 </div>
               </div>
             </div>`;
+}
+
+function displayAllProducts(){
+  for(var i=0; i < productList.length; i++){
+    displayProduct(i)
+  }
 }
