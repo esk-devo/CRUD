@@ -14,6 +14,7 @@ if(localStorage.getItem('products')!== null){
   var productList = JSON.parse(localStorage.getItem('products'));
   displayAllProducts();
 }
+
 else{
   var productList = [];
 }
