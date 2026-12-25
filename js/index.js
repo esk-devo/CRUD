@@ -60,7 +60,7 @@ function displayProduct(index) {
                   </p>
                   <div class="btn-actions">
                     <button class="btn btn-outline-warning">Update</button>
-                    <button class="btn btn-outline-danger">Delete</button>
+                    <button class="btn btn-outline-danger onclick = "deleteProduct(${index})">Delete</button>
                   </div>
                 </div>
               </div>
@@ -71,4 +71,11 @@ function displayAllProducts(){
   for(var i=0; i < productList.length; i++){
     displayProduct(i)
   }
+}
+
+function deleteProduct(index){
+  productList.splice(index,1);
+  localStorage.setItem('products',JSON.stringify(productList)); 
+  productsRow.innerHTML = '';
+  displayAllProducts()
 }
