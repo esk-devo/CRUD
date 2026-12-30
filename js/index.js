@@ -99,10 +99,12 @@ function searchProducts(){
 function validateName(){
   if(productNameRegex.test(productNameInput.value)){
     productNameInput.nextElementSibling.classList.add('d-none');
+    productNameInput.classList.remove('is-invalid')
     productNameInput.classList.add('is-valid')
     }else{
     productNameInput.nextElementSibling.classList.remove('d-none');
     productNameInput.classList.add('is-invalid')
+    productNameInput.classList.remove('is-valid')
     
   }
 }
