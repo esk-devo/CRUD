@@ -98,7 +98,7 @@ function searchProducts(){
 
 function validateName(){
   if(productNameRegex.test(productNameInput.value)){
-    productNameInput.nextElementSibling.classList.add('d-none')
+    productNameInput.nextElementSibling.classList.add('d-none');
     productNameInput.classList.add('is-valid')
     }else{
     productNameInput.nextElementSibling.classList.remove('d-none');
