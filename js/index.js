@@ -8,7 +8,7 @@ var productImageInput = document.getElementById("productImageInput");
 var productsRow = document.getElementById("productsRow");
 var searchInput = document.getElementById('searchInput')
 
-var productNameRegex = /^[A-z][a-z0-9]{3,25}$/
+var productNameRegex = /^[A-Z][A-Za-z0-9]{3,25}$/
 var productCategoryRegex = /^(mobile|laptop|clothes|camera)$/
 var productPriceRegex = /^([0-9]|[1-9][0-9]|[1-9][0-9][0-9]|1000)/
 var productDescription = /^[a-z0-9]{25,500}$/
