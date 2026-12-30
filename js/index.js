@@ -98,7 +98,7 @@ function searchProducts(){
 
 function validateName(){
   if(productNameRegex.test(productNameInput.value)){
-    console.log("Valid ✅"); 
+    console.log("✅"); 
   }else{
     console.log("❌");
     
