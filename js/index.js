@@ -96,28 +96,15 @@ function searchProducts(){
   }
 }
 
-function validateName(){
-  if(productNameRegex.test(productNameInput.value)){
-    productNameInput.nextElementSibling.classList.add('d-none');
-    productNameInput.classList.remove('is-invalid')
-    productNameInput.classList.add('is-valid')
+function validate(regex, element){
+  if(regex.test(element.value)){
+    element.nextElementSibling.classList.add('d-none');
+    element.classList.remove('is-invalid')
+    element.classList.add('is-valid')
     }else{
-    productNameInput.nextElementSibling.classList.remove('d-none');
-    productNameInput.classList.add('is-invalid')
-    productNameInput.classList.remove('is-valid')
+    element.nextElementSibling.classList.remove('d-none');
+    element.classList.add('is-invalid')
+    element.classList.remove('is-valid')
     
-  }
-}
-
-function validateCategory(){
-  if(productCategoryRegex.test(productCategoryInput.value)){
-    productCategoryInput.nextElementSibling.classList.add("d-none");
-    productCategoryInput.classList.add("is-valid");
-    productCategoryInput.classList.remove("is-invalid");
-
-  }else{
-    productCategoryInput.nextElementSibling.classList.remove("d-none");
-    productCategoryInput.classList.add("is-invalid");
-    productCategoryInput.classList.remove("is-valid");
   }
 }

@@ -31,7 +31,7 @@
                 placeholder="Product Name"
                 autocomplete="off"
                 id="productNameInput"
-                oninput="validateName()"
+                oninput="validate(productNameRegex, productNameInput)"
               />
               <p class="error-msg d-none">
                 * Product Name should start with capital letter followed by 
@@ -49,7 +49,9 @@
                 autocomplete="off"
                 list="categories"
                 id="productCategoryInput"
+                oninput="validate(productCategoryRegex, productCategoryInput)"
               />
+            
               <p class="error-msg d-none">
                 * Product Category must be one of [mobile, laptop, camera, clothes]
               </p>
