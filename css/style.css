@@ -19,3 +19,11 @@ body {
   height: 250px;
   object-fit: contain;
 }
+
+.error-msg {
+  color: rgb(241, 183, 183);
+  background-color: rgb(89, 33, 38);
+  padding: 10px;
+  border-radius: 10px;
+  margin-top: 10px;
+}
