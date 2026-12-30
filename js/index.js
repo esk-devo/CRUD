@@ -108,3 +108,16 @@ function validateName(){
     
   }
 }
+
+function validateCategory(){
+  if(productCategoryRegex.test(productCategoryInput.value)){
+    productCategoryInput.nextElementSibling.classList.add("d-none");
+    productCategoryInput.classList.add("is-valid");
+    productCategoryInput.classList.remove("is-invalid");
+
+  }else{
+    productCategoryInput.nextElementSibling.classList.remove("d-none");
+    productCategoryInput.classList.add("is-invalid");
+    productCategoryInput.classList.remove("is-valid");
+  }
+}
