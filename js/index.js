@@ -5,8 +5,13 @@ var productDescriptionInput = document.getElementById(
   "productDescriptionInput",
 );
 var productImageInput = document.getElementById("productImageInput");
-
 var productsRow = document.getElementById("productsRow");
+var searchInput = document.getElementById('searchInput')
+
+var productNameRegex = /^[A-z][a-z0-9]{3,25}$/
+var productCategoryRegex = /^(mobile|laptop|clothes|camera)$/
+var productPriceRegex = /^([0-9]|[1-9][0-9]|[1-9][0-9][0-9]|1000)/
+var productDescription = /^[a-z0-9]{25,500}$/
 
 var productList = [];
 
@@ -60,7 +65,7 @@ function displayProduct(index) {
                   </p>
                   <div class="btn-actions">
                     <button class="btn btn-outline-warning">Update</button>
-                    <button class="btn btn-outline-danger onclick = "deleteProduct(${index})">Delete</button>
+                    <button class="btn btn-outline-danger onclick = "deleteProduct(${index })">Delete</button>
                   </div>
                 </div>
               </div>
@@ -78,4 +83,24 @@ function deleteProduct(index){
   localStorage.setItem('products',JSON.stringify(productList)); 
   productsRow.innerHTML = '';
   displayAllProducts()
+}
+
+function searchProducts(){
+  var keyword = searchInput.value;
+  productsRow.innerHTML= '';
+
+  for(var i = 0; i < productList.length; i++){
+    if(productList[i].name.toUpperCase().incudes(keyword.toUpperCase())){
+      displayProduct(i)
+    }
+  }
+}
+
+function validateName(){
+  if(productNameRegex.test(productNameInput.value)){
+    console.log("Valid ✅"); 
+  }else{
+    console.log("❌");
+    
+  }
 }

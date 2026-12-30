@@ -31,6 +31,7 @@
                 placeholder="Product Name"
                 autocomplete="off"
                 id="productNameInput"
+                oninput="validateName()"
               />
 
               <label>Product Name</label>
@@ -94,6 +95,8 @@
               type="search"
               placeholder="search products ...."
               class="w-75 mx-auto form-control my-5"
+              id="searchInput"
+              oninput="searchProducts()"
             />
           </form>
         </div>
