@@ -98,9 +98,9 @@ function searchProducts(){
 
 function validateName(){
   if(productNameRegex.test(productNameInput.value)){
-    console.log("✅"); 
-  }else{
-    console.log("❌");
+    productNameInput.nextElementSibling.classList.add('d-none')
+    }else{
+    productNameInput.nextElementSibling.classList.remove('d-none')
     
   }
 }
