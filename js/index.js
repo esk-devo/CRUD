@@ -11,7 +11,7 @@ var searchInput = document.getElementById('searchInput')
 var productNameRegex = /^[A-Z][A-Za-z0-9 ]{3,25}$/
 var productCategoryRegex = /^(mobile|laptop|clothes|camera)$/
 var productPriceRegex = /^([0-9]|[1-9][0-9]|[1-9][0-9][0-9]|1000)/
-var productDescription = /^[a-z0-9]{25,500}$/
+var productDescriptionRegex = /^[a-z0-9]{25,500}$/
 
 var productList = [];
 
@@ -25,18 +25,25 @@ else{
 }
 
 function addProduct() {
-  var newProduct = {
-    name: productNameInput.value,
-    category: productCategoryInput.value,
-    price: productPriceInput.value,
-    description: productDescriptionInput.value,
-    imgSrc: productImageInput.files[0].name,
-  };
+  var fromIsValid = validate(productNameRegex, productNameInput) &&
+    validate(productCategoryRegex, productCategoryInput) &&
+    validate(productPriceRegex, productPriceInput) &&
+    validate(productDescriptionRegex, productDescriptionInput);
 
-  productList.push(newProduct);
-  localStorage.setItem('products', JSON.stringify(productList))
+  if (fromIsValid) {
+    var newProduct = {
+      name: productNameInput.value,
+      category: productCategoryInput.value,
+      price: productPriceInput.value,
+      description: productDescriptionInput.value,
+      imgSrc: productImageInput.files[0].name, //check if the image is uploaded or not
+    };
 
-  displayProduct(productList.length - 1);
+    productList.push(newProduct);
+    localStorage.setItem('products', JSON.stringify(productList));
+    displayProduct(productList.length - 1);
+    clearForm();
+  }
 }
 
 function displayProduct(index) {

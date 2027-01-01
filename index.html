@@ -87,7 +87,12 @@
                 class="form-control"
                 placeholder="Product Description"
                 id="productDescriptionInput"
+                oninput="validate(productDescriptionRegex, productDescriptionInput)"
               ></textarea>
+
+              <p class="error-msg d-none">
+                * product Description must be at least 25 characters and at most 500 characters
+              </p>
 
               <label>Product Description</label>
             </div>
