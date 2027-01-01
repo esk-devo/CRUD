@@ -127,3 +127,16 @@ function validate(regex, element) {
     return false;
   }
 }
+function clearForm() {
+  productNameInput.value = '';
+  productCategoryInput.value = '';
+  productPriceInput.value = '';
+  productDescriptionInput.value = '';
+  productImageInput.value = '';
+
+  productNameInput.classList.remove('is-valid');
+  productCategoryInput.classList.remove('is-valid');
+  productPriceInput.classList.remove('is-valid');
+  productDescriptionInput.classList.remove('is-valid');
+  productImageInput.files[0] = null;
+}
