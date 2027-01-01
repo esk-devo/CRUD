@@ -40,9 +40,14 @@ function addProduct() {
     };
 
     productList.push(newProduct);
-    localStorage.setItem('products', JSON.stringify(productList));
     displayProduct(productList.length - 1);
-    clearForm();
+    localStorage.setItem('products', JSON.stringify(productList));
+  } else {
+    Swal.fire({
+      icon: 'error',
+      title: 'Oops...',
+      text: 'Please enter valid data in all fields!',
+    });
   }
 }
 
