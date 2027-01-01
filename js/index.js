@@ -8,10 +8,10 @@ var productImageInput = document.getElementById("productImageInput");
 var productsRow = document.getElementById("productsRow");
 var searchInput = document.getElementById('searchInput')
 
-var productNameRegex = /^[A-Z][A-Za-z0-9 ]{3,25}$/
-var productCategoryRegex = /^(mobile|laptop|clothes|camera)$/
-var productPriceRegex = /^([0-9]|[1-9][0-9]|[1-9][0-9][0-9]|1000)/
-var productDescriptionRegex = /^[a-z0-9]{25,500}$/
+var productNameRegex = /^[A-Z][A-Za-z0-9 ]{3,25}$/;
+var productCategoryRegex = /^(mobile|laptop|clothes|camera)$/;
+var productPriceRegex = /^([0-9]|[1-9][0-9]|[1-9][0-9][0-9]|1000)/;
+var productDescriptionRegex = /^[\s\S]{25,500}$/;
 
 var productList = [];
 
@@ -42,6 +42,12 @@ function addProduct() {
     productList.push(newProduct);
     displayProduct(productList.length - 1);
     localStorage.setItem('products', JSON.stringify(productList));
+
+    Swal.fire({
+      icon: 'success',
+      title: 'Success!',
+      text: 'Product added successfully!',
+    });
   } else {
     Swal.fire({
       icon: 'error',
@@ -108,15 +114,16 @@ function searchProducts(){
   }
 }
 
-function validate(regex, element){
-  if(regex.test(element.value)){
+function validate(regex, element) {
+  if (regex.test(element.value)) {
     element.nextElementSibling.classList.add('d-none');
-    element.classList.remove('is-invalid')
-    element.classList.add('is-valid')
-    }else{
+    element.classList.remove('is-invalid');
+    element.classList.add('is-valid');
+    return true;
+  } else {
     element.nextElementSibling.classList.remove('d-none');
-    element.classList.add('is-invalid')
-    element.classList.remove('is-valid')
-    
+    element.classList.add('is-invalid');
+    element.classList.remove('is-valid');
+    return false;
   }
 }
