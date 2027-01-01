@@ -73,7 +73,11 @@
                 placeholder="Product Price"
                 autocomplete="off"
                 id="productPriceInput"
+                oninput="validate(productPriceRegex, productPriceInput)"
               />
+              <p class="error-msg d-none">
+                * product price must be within the range from 1 to 1000 EGP
+              </p>
 
               <label>Product Price</label>
             </div>
