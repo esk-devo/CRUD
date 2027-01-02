@@ -48,6 +48,8 @@ function addProduct() {
       title: 'Success!',
       text: 'Product added successfully!',
     });
+
+    clearForm();
   } else {
     Swal.fire({
       icon: 'error',
@@ -138,5 +140,5 @@ function clearForm() {
   productCategoryInput.classList.remove('is-valid');
   productPriceInput.classList.remove('is-valid');
   productDescriptionInput.classList.remove('is-valid');
-  productImageInput.files[0] = null;
+  productImageInput.value = null;
 }
